@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>测测你是哪种动物系 · 相处说明书</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app-shell" id="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>动物系性格观察室</span>
+      </div>
+      <button type="button" class="codex-pill-btn" id="btn-codex" aria-label="打开动物系图鉴">
+        <svg class="paw-mini-icon" viewBox="0 0 20 20" aria-hidden="true">
+          <ellipse cx="10" cy="13" rx="4.4" ry="3.6" fill="currentColor" />
+          <circle cx="5.4" cy="8.3" r="1.9" fill="currentColor" />
+          <circle cx="8.5" cy="6.3" r="1.9" fill="currentColor" />
+          <circle cx="11.7" cy="6.3" r="1.9" fill="currentColor" />
+          <circle cx="14.6" cy="8.3" r="1.9" fill="currentColor" />
+        </svg>
+        <span id="codex-count-label">图鉴 0/12</span>
+      </button>
+    </header>
+
+    <div class="stage-main">
+      <!-- Quiz Stage -->
+      <section class="quiz-section" id="quiz-view">
+        <div class="resume-strip" id="resume-strip" hidden>
+          <span id="resume-animal-name">上次测出：赤狐系</span>
+          <button type="button" class="resume-link" id="btn-resume-result">查看上次说明书 ›</button>
+        </div>
+
+        <!-- Compact Watercolor Peek Header (Center-converging 5-card stage) -->
+        <div class="storybook-header" id="quiz-header-stage">
+          <div class="hero-copy-row">
+            <div class="hero-title-line">
+              <h1 class="quiz-main-title">测测你是哪种动物系</h1>
+              <span class="hero-feature-pill" id="peek-status-pill">附顺毛说明书</span>
+            </div>
+            <p class="quiz-sub" id="quiz-intro-sub">7 道生活场景题 · 45 秒测完 · 自带双图分享卡</p>
+          </div>
+
+          <div class="peek-strip" id="peek-strip" aria-label="动物系手绘一览"></div>
+        </div>
+
+        <!-- Single Unified Scene Progress + Adjacent Step Navigation -->
+        <div class="scene-progress-block" aria-label="答题进度">
+          <div class="scene-meta-row">
+            <div class="scene-meta-left">
+              <span class="step-num-pill" id="step-num-label">01 / 07</span>
+              <span class="scene-topic-label" id="scene-topic-label">周五夜晚 · 下班回血</span>
+            </div>
+            <div class="step-nav-group">
+              <button type="button" class="step-nav-btn is-invisible" id="btn-prev-step">‹ 上一题</button>
+              <button type="button" class="step-nav-btn is-forward is-invisible" id="btn-next-step">下一题 ›</button>
+            </div>
+          </div>
+          <div class="progress-rail">
+            <div class="progress-rail-fill" id="progress-rail-fill" style="width:14%;"></div>
+          </div>
+        </div>
+
+        <!-- Question & Crisp Two-Layer Choices -->
+        <div class="question-stage" id="question-stage">
+          <h2 class="question-scene" id="question-scene">忙完一周推开家门，没人管你的周五晚上怎么过？</h2>
+          <div class="choices-list" id="choices-list" role="group" aria-label="选项"></div>
+        </div>
+
+        <!-- Permanent Resident Observer Bar (Completes typewriter remark BEFORE card flips; tap skips) -->
+        <aside class="observer-bar" id="observer-bar" aria-label="观察室手记">
+          <div class="observer-avatar-box" id="observer-avatar-box">
+            <img class="observer-avatar-img" id="observer-avatar-img" src="./assets/animals/redfox.webp" alt="" />
+          </div>
+          <div class="observer-content">
+            <div class="observer-top-row">
+              <span class="observer-title" id="observer-title">观察室手记 · 赤狐系记录员</span>
+              <span class="observer-skip-hint" id="observer-skip-hint" hidden>轻点切下一题 ›</span>
+            </div>
+            <p class="observer-note-text" id="observer-note-wrap">
+              <span id="observer-typed">选一个最贴近你平时下意识反应的选项，我边看边给你记下性格线索。</span><span class="observer-caret" id="observer-caret" aria-hidden="true"></span>
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Unboxing Transition Stage -->
+      <section class="unbox-stage" id="unbox-view" hidden aria-live="polite">
+        <div class="unbox-specimen-ring">
+          <img class="unbox-seal-img" id="unbox-preview-img" src="./assets/animals/redfox.webp" alt="" />
+        </div>
+        <h2 class="unbox-title">正在装订你的专属档案…</h2>
+        <p class="unbox-sub">7 条生活线索已合拢，马上揭晓你的动物系</p>
+      </section>
+
+      <!-- Result Stage: Pure Art-Paper Specimen + Open Bipolar Scale + Aligned Care Manual -->
+      <section class="result-stage" id="result-view" hidden>
+        <div class="midquiz-return-bar" id="midquiz-return-bar" hidden>
+          <button type="button" class="midquiz-return-btn" id="btn-return-quiz">‹ 回到第 03 / 07 题继续作答</button>
+        </div>
+
+        <div class="snapshot-banner" id="snapshot-friend-banner" hidden>
+          <div class="snapshot-banner-top">
+            <span class="snapshot-pill">评论区寻搭子档案</span>
+            <span class="snapshot-sub" id="snapshot-friend-meta">正在蹲合拍搭子</span>
+          </div>
+          <p class="snapshot-desc" id="snapshot-friend-desc"></p>
+          <button type="button" class="snapshot-cta-btn" id="btn-start-from-snapshot">测测我是不是 TA 的合拍搭子 ›</button>
+        </div>
+
+        <div class="chemistry-banner" id="pair-chemistry-banner" hidden>
+          <span class="chemistry-badge" id="pair-chemistry-badge">双人契合彩蛋</span>
+          <p class="chemistry-text" id="pair-chemistry-text"></p>
+        </div>
+
+        <article class="specimen-hero-card">
+          <div class="specimen-top-meta">
+            <div class="specimen-meta-left">
+              <span class="specimen-code" id="result-code">第 09 号档案</span>
+              <span class="result-new-pill" id="result-new-badge" hidden>新解锁</span>
+            </div>
+            <span class="specimen-family-badge" id="result-family">通透清醒派</span>
+          </div>
+
+          <div class="specimen-art-stage" id="portrait-stage">
+            <img class="portrait-img" id="result-portrait-img" src="./assets/animals/redfox.webp" alt="动物系手绘插画" />
+            <div class="portrait-sheen"></div>
+            <span class="specimen-ink-seal" id="result-ink-seal" aria-hidden="true">性格<br />档案</span>
+          </div>
+
+          <div class="specimen-identity">
+            <h2 class="result-animal-name" id="result-animal-name">赤狐系</h2>
+            <p class="result-animal-tag" id="result-animal-tag">聊得来也拎得清，热闹里留三分清醒</p>
+            <div class="result-pill-row" id="result-pills-row"></div>
+          </div>
+        </article>
+
+        <!-- Open Paper Bipolar Temperament Scale (Breaks 4-box monotony, zero SaaS progress bars!) -->
+        <section class="open-bipolar-section" aria-label="性格倾向刻度">
+          <div class="bipolar-head">
+            <h3 class="bipolar-title">性格倾向刻度</h3>
+            <span class="bipolar-sub" id="bipolar-sub">由刚才 7 道日常反应绘出</span>
+          </div>
+          <div class="bipolar-rows" id="result-traits-block"></div>
+        </section>
+
+        <!-- Three-Part Care & Coexistence Manual (Strict shared left-anchor alignment!) -->
+        <section class="editorial-card manual-card" aria-label="相处说明书">
+          <div class="card-section-head">
+            <h3 class="card-section-title">给身边人看的相处说明书</h3>
+            <span class="card-section-sub">适合发给常联系的人</span>
+          </div>
+
+          <div class="manual-section">
+            <h4 class="manual-heading"><span class="manual-index">01</span>平时我是这样的</h4>
+            <p class="manual-lead" id="result-summary"></p>
+            <p class="manual-body" id="result-habit"></p>
+          </div>
+
+          <div class="manual-highlight-box">
+            <h4 class="manual-heading is-warm"><span class="manual-index is-warm">02</span>怎么哄我最管用</h4>
+            <p class="manual-body is-strong" id="result-care-guide"></p>
+          </div>
+
+          <div class="manual-section is-last">
+            <h4 class="manual-heading"><span class="manual-index">03</span>相处雷点 · 别踩</h4>
+            <p class="manual-body" id="result-donts"></p>
+          </div>
+        </section>
+
+        <!-- Interactive Relationship Map -->
+        <div class="match-cards-row">
+          <button type="button" class="match-mini-card" id="result-best-match" data-companion="">
+            <div class="match-mini-top">
+              <span class="match-role-tag is-best">天生合拍</span>
+              <span class="companion-arrow">看档案 ›</span>
+            </div>
+            <div class="match-mini-hero">
+              <div class="match-avatar-frame">
+                <img class="match-mini-avatar" id="result-best-img" src="./assets/animals/bordercollie.webp" alt="" />
+              </div>
+              <span class="match-mini-name" id="result-best-name">边牧系</span>
+            </div>
+            <p class="match-desc" id="result-best-note"></p>
+          </button>
+
+          <button type="button" class="match-mini-card" id="result-rival-match" data-companion="">
+            <div class="match-mini-top">
+              <span class="match-role-tag is-rival">欢喜冤家</span>
+              <span class="companion-arrow">看档案 ›</span>
+            </div>
+            <div class="match-mini-hero">
+              <div class="match-avatar-frame">
+                <img class="match-mini-avatar" id="result-rival-img" src="./assets/animals/goldenretriever.webp" alt="" />
+              </div>
+              <span class="match-mini-name" id="result-rival-name">金毛系</span>
+            </div>
+            <p class="match-desc" id="result-rival-note"></p>
+          </button>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="primary-cta-btn" id="btn-post-note">生成双图分享卡（说明书 + 蹲搭子）</button>
+          <button type="button" class="comment-cta-btn" id="btn-comment-match">带图去评论区蹲合拍搭子</button>
+          <div class="secondary-actions-row">
+            <button type="button" class="secondary-btn" id="btn-result-codex">12 动物系图鉴</button>
+            <button type="button" class="secondary-btn" id="btn-edit-last" hidden>回改上一题</button>
+            <button type="button" class="secondary-btn" id="btn-restart">重新测一次</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Codex Drawer -->
+  <div class="sheet-backdrop" id="codex-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="codex-sheet-title">
+    <div class="sheet-panel codex-panel">
+      <div class="sheet-head">
+        <div class="sheet-head-copy">
+          <h2 class="sheet-title" id="codex-sheet-title">12 动物系全图鉴</h2>
+          <p class="sheet-subtitle" id="codex-hint">已解锁 0 / 12 种 · 点卡片预览顺毛指南</p>
+        </div>
+        <button type="button" class="sheet-close-btn" id="btn-close-codex">收起</button>
+      </div>
+      <div class="sheet-body codex-body" id="codex-sheet-body">
+        <div class="companion-spotlight" id="companion-spotlight" hidden>
+          <div class="spot-top-row">
+            <div class="spot-avatar-frame">
+              <img class="spot-avatar" id="companion-spot-img" src="./assets/animals/bordercollie.webp" alt="" />
+            </div>
+            <div class="spot-meta">
+              <div class="companion-spot-title" id="companion-spot-title"></div>
+              <div class="companion-spot-tag" id="companion-spot-tag"></div>
+            </div>
+          </div>
+          <p class="companion-spot-desc" id="companion-spot-desc"></p>
+          <button type="button" class="spot-jump-btn" id="btn-spot-open-full" hidden>打开这份完整相处说明书 ›</button>
+        </div>
+        <div class="codex-grid" id="codex-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3:4 Dual Poster Preview Sheet -->
+  <div class="sheet-backdrop" id="poster-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="poster-sheet-title">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div class="sheet-head-copy">
+          <h2 class="sheet-title" id="poster-sheet-title">双图分享卡已生成</h2>
+          <p class="sheet-subtitle">3:4 小红书原画比例 · 共 2 张</p>
+        </div>
+        <button type="button" class="sheet-close-btn" id="btn-close-poster">返回</button>
+      </div>
+      <div class="sheet-body poster-sheet-body">
+        <div class="poster-tabs">
+          <button type="button" class="poster-tab-btn is-active" data-poster-tab="0">图 1 · 相处说明书</button>
+          <button type="button" class="poster-tab-btn" data-poster-tab="1">图 2 · 蹲合拍搭子</button>
+          <button type="button" class="poster-tab-btn" data-poster-tab="2">双图同看</button>
+        </div>
+        <div class="poster-preview-frame" id="poster-single-frame">
+          <img class="poster-preview-img" id="poster-preview-img" src="./assets/animals/redfox.webp" alt="3:4 结果分享卡" />
+        </div>
+        <div class="poster-dual-grid" id="poster-dual-frame" hidden>
+          <div class="poster-dual-item">
+            <div class="poster-preview-frame">
+              <img class="poster-preview-img" id="poster-dual-img-0" src="./assets/animals/redfox.webp" alt="图 1 相处说明书" />
+            </div>
+            <span class="poster-dual-caption">图 1 · 相处说明书</span>
+          </div>
+          <div class="poster-dual-item">
+            <div class="poster-preview-frame">
+              <img class="poster-preview-img" id="poster-dual-img-1" src="./assets/animals/bordercollie.webp" alt="图 2 蹲合拍搭子" />
+            </div>
+            <span class="poster-dual-caption">图 2 · 蹲合拍搭子</span>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <p class="sheet-foot-hint" id="poster-save-hint">长按上方海报即可存进手机相册 · 切到「双图同看」可一次看齐两张</p>
+        <div class="sheet-foot-row" id="poster-foot-actions" hidden>
+          <button type="button" class="sheet-main-btn is-full" id="btn-poster-action">一键带双图发小红书笔记</button>
+        </div>
+        <div class="sheet-sub-row" id="poster-sub-actions">
+          <button type="button" class="sheet-sub-btn" id="btn-poster-comment">晒评论区蹲搭子</button>
+          <button type="button" class="sheet-sub-btn" id="btn-poster-album" hidden>存双图进相册</button>
+          <button type="button" class="sheet-sub-btn" id="btn-poster-share" hidden>发给好友</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast-banner" role="status" hidden></div>
+
+  <script defer src="./data.js"></script>
+  <script defer src="./poster.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
